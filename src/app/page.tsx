@@ -14,11 +14,25 @@ import { Logo } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
+import { getSiteUrl, LANDING_FAQ, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Kanakomo — Facturation simple en FCFA pour entrepreneurs africains",
-  description:
-    "Créez des factures professionnelles en FCFA avec TVA 18 %, suivez vos paiements Wave, Orange Money et virement, et gérez vos clients simplement.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    type: "website",
+    locale: "fr_FR",
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 const FEATURES = [
@@ -112,8 +126,85 @@ const PLANS = [
 ];
 
 export default function LandingPage() {
+  const siteUrl = getSiteUrl();
+
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: siteUrl,
+      logo: `${siteUrl}/icon.svg`,
+      description: SITE_DESCRIPTION,
+      areaServed: [
+        "Mali",
+        "Sénégal",
+        "Côte d'Ivoire",
+        "Burkina Faso",
+        "Bénin",
+        "Togo",
+        "Niger",
+        "Cameroun",
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: siteUrl,
+      inLanguage: "fr",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "fr",
+      url: siteUrl,
+      description: SITE_DESCRIPTION,
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Plan Gratuit",
+          price: "0",
+          priceCurrency: "XOF",
+        },
+        {
+          "@type": "Offer",
+          name: "Plan Pro",
+          price: "9500",
+          priceCurrency: "XOF",
+        },
+      ],
+      featureList: [
+        "Création de factures, reçus et factures proforma en FCFA (XOF / XAF)",
+        "Calcul automatique en entiers FCFA et TVA 18 % par ligne",
+        "Export PDF A4 professionnel sans filigrane",
+        "Lien de paiement client en ligne via PayDunya et CinetPay (Orange Money, Wave, Moov Money, Visa/Mastercard)",
+        "Gestion des clients, acomptes, relances et tableau de bord temps réel",
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: LANDING_FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
+
   return (
     <div className="min-h-dvh overflow-x-clip bg-canvas text-neutral-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
@@ -299,6 +390,26 @@ export default function LandingPage() {
                       {plan.cta}
                     </ButtonLink>
                   </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ (SEO + GEO) */}
+        <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-canvas py-16 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-8">
+            <div className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Questions fréquentes</p>
+              <h2 id="faq-title" className="mt-2 text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
+                Tout savoir sur Kanakomo Factures.
+              </h2>
+            </div>
+            <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {LANDING_FAQ.map((item) => (
+                <Card key={item.question} className="p-5">
+                  <h3 className="text-sm font-semibold text-neutral-900">{item.question}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{item.answer}</p>
                 </Card>
               ))}
             </div>

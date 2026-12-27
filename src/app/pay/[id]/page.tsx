@@ -13,7 +13,10 @@ import type { AggregatorConfig, DocumentType, OnlinePaymentChannel } from "@/lib
 import { initials } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Paiement en ligne" };
+export const metadata: Metadata = {
+  title: "Paiement en ligne",
+  robots: { index: false, follow: false },
+};
 
 interface PublicInvoiceData {
   invoice: {

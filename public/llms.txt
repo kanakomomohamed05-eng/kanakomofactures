@@ -1,0 +1,27 @@
+# Kanakomo Factures
+
+> Logiciel SaaS de facturation en FCFA (XOF / XAF) conçu pour les entrepreneurs, freelances, agences et PME d'Afrique francophone (zone UEMOA & CEMAC : Mali, Sénégal, Côte d'Ivoire, Burkina Faso, Bénin, Togo, Niger, Cameroun).
+
+## Résumé produit
+Kanakomo Factures permet de créer, envoyer et encaisser des **factures**, **reçus de paiement** et **factures proforma** en moins d'une minute, avec calcul automatique en entiers FCFA (zéro erreur d'arrondi), TVA 18 % par défaut personnalisable par ligne, export PDF A4 professionnel et paiement en ligne intégré via **PayDunya** et **CinetPay**.
+
+## Fonctionnalités clés
+- **Documents commerciaux** : Factures (`FAC`), Reçus (`REC`) et Factures proforma (`PRO`) avec numérotation atomique continue sans doublon.
+- **Conformité FCFA & Afrique francophone** : montants entiers en francs CFA (`XOF` BCEAO / `XAF` BEAC), TVA 18 % par défaut, remises en % ou montant fixe, identifiants légaux `NINEA`, `RCCM`, `IFU`, `NCC`, logo et mentions légales personnalisés.
+- **Paiement en ligne multi-agrégateur** : lien de paiement client dédié sur chaque facture (`/pay/[id]`) connecté au compte marchand **PayDunya** ou **CinetPay** de l'entreprise pour encaisser **Orange Money**, **Wave**, **Moov Money (Mobicash)** et **Cartes bancaires Visa / Mastercard** directement sur le compte du marchand.
+- **Suivi de trésorerie en temps réel** : tableau de bord avec filtre par période (date de début & date de fin), indicateurs facturé / encaissé / en attente / en retard calculés automatiquement, paiements partiels et espace Administration & Encaissements par moyen de paiement.
+- **Fichier clients & PDF A4** : fiches clients avec soldes, historique complet et génération PDF A4 native sans filigrane.
+
+## Tarifs
+- **Plan Gratuit (0 FCFA / mois)** : jusqu'à 15 factures par mois, clients illimités, calcul TVA 18 %, aperçu A4 & export PDF, suivi Mobile Money & virement.
+- **Plan Pro (9 500 FCFA / mois)** : factures, reçus et proformas illimités, logo et identité personnalisés, paiements partiels & relances, support prioritaire sous 24 h.
+
+## Pages publiques
+- Accueil : `/`
+- Création de compte : `/signup`
+- Connexion : `/login`
+
+## Questions fréquentes
+- **Quels pays sont supportés ?** Toute la zone UEMOA (XOF : Mali, Sénégal, Côte d'Ivoire, Burkina Faso, Bénin, Togo, Niger, Guinée-Bissau) et CEMAC (XAF : Cameroun, Gabon, Congo, Tchad, RCA, Guinée équatoriale).
+- **Quels moyens de paiement sont pris en charge ?** Orange Money, Wave, Moov Money (ex-Mobicash), MTN MoMo, Cartes Visa / Mastercard (via PayDunya ou CinetPay), virement bancaire (IBAN/RIB) et espèces.
+- **Les paiements clients arrivent-ils directement chez le marchand ?** Oui, chaque entreprise configure ses propres clés API PayDunya ou CinetPay dans Paramètres → Paiements.

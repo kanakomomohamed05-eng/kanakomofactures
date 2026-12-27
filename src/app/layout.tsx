@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Toaster } from "sonner";
+import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import {
   getSiteUrl,
   SITE_DESCRIPTION,
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans`}>
+        <ServiceWorkerRegister />
         {children}
         <Toaster position="top-right" richColors closeButton />
       </body>

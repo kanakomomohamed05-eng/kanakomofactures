@@ -10,6 +10,6 @@ export const config = {
     /*
      * Match all request paths except static files and images.
      */
-    "/((?!_next/static|_next/image|\\.well-known|favicon.ico|icon.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|\\.well-known|sw\\.js|manifest\\.webmanifest|favicon.ico|icon.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

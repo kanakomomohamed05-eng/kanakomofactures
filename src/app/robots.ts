@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/login", "/signup", "/llms.txt", "/.well-known/assetlinks.json"],
+        allow: ["/", "/login", "/signup", "/privacy", "/terms", "/delete-account", "/llms.txt", "/.well-known/assetlinks.json"],
         disallow: PRIVATE_PATHS,
       },
       // Explicit GEO allowance for major AI search & citation bots on public marketing & llms.txt

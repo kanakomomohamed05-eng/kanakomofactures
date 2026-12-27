@@ -421,12 +421,18 @@ export default function LandingPage() {
       <footer className="border-t border-line bg-canvas py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-neutral-500 sm:flex-row sm:px-8">
           <Logo />
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/dashboard" className="hover:text-neutral-900">
               Tableau de bord
             </Link>
-            <Link href="/support" className="hover:text-neutral-900">
-              Support
+            <Link href="/privacy" className="hover:text-neutral-900">
+              Confidentialité
+            </Link>
+            <Link href="/terms" className="hover:text-neutral-900">
+              Conditions
+            </Link>
+            <Link href="/delete-account" className="hover:text-neutral-900">
+              Supprimer mon compte
             </Link>
             <Link href="/login" className="hover:text-neutral-900">
               Connexion

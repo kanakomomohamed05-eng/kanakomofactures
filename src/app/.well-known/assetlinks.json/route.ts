@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const DEFAULT_PACKAGE_NAME = "com.facture_kanakomo_boutique.twa";
+const DEFAULT_PACKAGE_NAME = "com.africafacture.twa";
 
 /**
  * Digital Asset Links for Android Trusted Web Activity (Google Play TWA).

@@ -3,19 +3,24 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 const DEFAULT_PACKAGE_NAME = "com.africafacture.twa";
+const DEFAULT_SHA256_FINGERPRINTS = [
+  "31:CA:16:01:EB:FA:CA:85:0C:E3:9C:78:FB:6B:9B:1E:B6:6F:A6:AD:3F:A8:CD:E8:3B:45:47:B2:89:FE:23:C7",
+];
 
 /**
  * Digital Asset Links for Android Trusted Web Activity (Google Play TWA).
- * Allows `com.facture_kanakomo_boutique.twa` to open Kanakomo Factures full-screen
- * without the Chrome address bar once `ANDROID_TWA_SHA256_FINGERPRINTS` is configured.
+ * Allows `com.africafacture.twa` to open Africa facture full-screen
+ * without the Chrome address bar.
  */
 export function GET() {
   const packageName = (process.env.ANDROID_TWA_PACKAGE_NAME || DEFAULT_PACKAGE_NAME).trim();
   const rawFingerprints = process.env.ANDROID_TWA_SHA256_FINGERPRINTS || "";
-  const fingerprints = rawFingerprints
+  const envFingerprints = rawFingerprints
     .split(",")
     .map((fp) => fp.trim().toUpperCase())
     .filter(Boolean);
+
+  const fingerprints = envFingerprints.length > 0 ? envFingerprints : DEFAULT_SHA256_FINGERPRINTS;
 
   const payload = [
     {

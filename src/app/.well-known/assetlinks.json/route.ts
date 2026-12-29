@@ -4,6 +4,7 @@ export const dynamic = "force-dynamic";
 
 const DEFAULT_PACKAGE_NAME = "com.africafacture.twa";
 const DEFAULT_SHA256_FINGERPRINTS = [
+  "B9:CD:FC:BF:53:E1:8E:01:E6:CE:85:D3:B5:3B:7F:93:D5:77:65:F8:BF:EA:8E:E9:5A:A2:DD:3C:CF:C7:12:07",
   "31:CA:16:01:EB:FA:CA:85:0C:E3:9C:78:FB:6B:9B:1E:B6:6F:A6:AD:3F:A8:CD:E8:3B:45:47:B2:89:FE:23:C7",
 ];
 
@@ -20,7 +21,9 @@ export function GET() {
     .map((fp) => fp.trim().toUpperCase())
     .filter(Boolean);
 
-  const fingerprints = envFingerprints.length > 0 ? envFingerprints : DEFAULT_SHA256_FINGERPRINTS;
+  const fingerprints = Array.from(
+    new Set([...DEFAULT_SHA256_FINGERPRINTS, ...envFingerprints])
+  );
 
   const payload = [
     {
